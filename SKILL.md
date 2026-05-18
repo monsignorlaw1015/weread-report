@@ -12,6 +12,36 @@ version: 1.0.0
 
 ---
 
+## 安装检测（用户给 URL 时执行）
+
+如果用户给了这个仓库的 GitHub URL 并要求安装，执行以下步骤：
+
+**第一步：检测平台**
+
+```bash
+which openclaw 2>/dev/null && echo "PLATFORM=openclaw" || \
+which claude 2>/dev/null && echo "PLATFORM=claudecode" || \
+echo "PLATFORM=other"
+```
+
+**第二步：克隆到对应目录**
+
+- OpenClaw / MyAgents：`git clone <url> ~/.myagents/skills/weread-report`，再软链接到项目 `.claude/skills/`
+- Claude Code：`git clone <url> ~/.claude/skills/weread-report`，或放入当前项目 `.claude/skills/`
+- 其他：克隆到用户可访问的 skills 目录
+
+**第三步：引导配置 API Key**
+
+安装完成后告知用户：
+> "书读你 Skill 已安装。在开始之前，你需要先获取微信读书 API Key：
+> 1. 打开 https://weread.qq.com/r/weread-skills 完成安装并获取 Key
+> 2. 在终端执行：`export WEREAD_API_KEY=wrk-xxxxxxxx`
+> 建议写入 ~/.zshrc 永久生效。完成后说"生成阅读报告"即可。"
+
+---
+
+---
+
 ## Step 0: 前置检查
 
 检查 `WEREAD_API_KEY` 环境变量是否已设置：

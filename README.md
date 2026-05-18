@@ -12,6 +12,20 @@
 
 ---
 
+## 快速开始
+
+**把这个 URL 发给你的 Agent（OpenClaw 或 Claude Code），说：**
+
+```
+帮我安装这个 skill：https://github.com/monsignorlaw1015/weread-report
+```
+
+Agent 会自动完成安装，然后引导你完成 API Key 配置。
+
+安装完成后，说"生成阅读报告"或"书读你"即可开始。
+
+---
+
 ## 它会生成什么
 
 一份单页 HTML 报告，8 个章节，Guardian / Pudding.cool 风格：
@@ -24,8 +38,8 @@
 | 投入度矩阵 | 读完不代表在意，放下不代表无关 |
 | 你和你的作者们 | 你反复回去的作者，和你一直读不完的作者 |
 | 私密书架 | 那几本你不想让别人看到的书 |
-| 阴影书库 | 390 本未读完，是 390 种你考虑过的"可能的自己" |
-| Coda | 625 小时，你在找什么？ |
+| 阴影书库 | N 本未读完，是 N 种你考虑过的"可能的自己" |
+| Coda | 你在找什么？ |
 
 ![划线议题](preview-themes.png)
 
@@ -33,7 +47,7 @@
 
 ---
 
-## 前置条件
+## 前置条件：微信读书 API Key
 
 **1. 安装微信读书 Skills**
 
@@ -53,37 +67,15 @@ echo 'export WEREAD_API_KEY=wrk-xxxxxxxx' >> ~/.zshrc && source ~/.zshrc
 
 ---
 
-## 安装
+## 手动安装（可选）
 
-将 Skill 目录放入你的 Agent 的 `.claude/skills/` 目录：
+如果你的 Agent 无法自动克隆，手动操作：
 
 ```bash
-# 克隆到本地
-git clone https://github.com/monsignorlaw/weread-report.git ~/.myagents/skills/weread-report
-
-# 创建软链接到 Agent Skills 目录（路径按实际调整）
-ln -s ~/.myagents/skills/weread-report ~/.myagents/projects/你的项目/.claude/skills/weread-report
+git clone https://github.com/monsignorlaw1015/weread-report ~/.claude/skills/weread-report
 ```
 
----
-
-## 使用
-
-设置好 API Key 后，直接对 Agent 说：
-
-```
-生成阅读报告
-```
-
-或者：
-
-```
-书读你
-```
-
-Agent 会自动完成数据采集（约 25-40 次 API 调用）、数据加工、文案生成、HTML 报告输出，全程约 3-8 分钟。
-
-输出文件：`weread-report-YYYYMMDD.html`，用浏览器直接打开即可。
+Claude Code 用户把目录放入项目的 `.claude/skills/` 即可；OpenClaw / MyAgents 用户同理。
 
 ---
 
